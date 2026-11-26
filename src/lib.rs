@@ -1,6 +1,6 @@
 mod generator;
 
-pub use generator::random_series;
+pub use generator::{generate, ColumnConfig, NumericParams, SeriesConfig};
 
 #[cfg(test)]
 mod tests {
@@ -11,15 +11,27 @@ mod tests {
 
         #[test]
         fn basic_series() {
-            let series1 = random_series(42, 5);
-            let series2 = random_series(42, 5);
-            let series3 = random_series(42, 5);
-            println!("series1: {series1:?}");
-            println!("series2: {series2:?}");
-            println!("series3: {series3:?}");
-            
-            assert_eq!(series1, series2);
-            assert_eq!(series2, series3);
+            let config1 = ColumnConfig {
+            name: "test_col1".to_string(),
+            series: SeriesConfig::Numeric(NumericParams { seed: 42, length: 5 }),
+            };
+            let config2 = ColumnConfig {
+            name: "test_col2".to_string(),
+            series: SeriesConfig::Numeric(NumericParams { seed: 42, length: 5 }),
+            };
+            let config3 = ColumnConfig {
+            name: "test_col3".to_string(),
+            series: SeriesConfig::Numeric(NumericParams { seed: 42, length: 5 }),
+            };
+            let (name1, data1) = generate(config1);
+            let (name2, data2) = generate(config2);
+            let (name3, data3) = generate(config3);
+            println!("{name1}: {data1:?}");
+            println!("{name2}: {data2:?}");
+            println!("{name3}: {data3:?}");
+
+            assert_eq!(data1, data2);
+            assert_eq!(data2, data3);
         }
     }
 }
